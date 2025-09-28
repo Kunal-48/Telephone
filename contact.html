@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact | Telephone Shop</title>
+  <title>Contact Us | Chintamani Enterprises</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header>
     <nav class="navbar">
-      <h1 class="logo">📱 Telephone Shop</h1>
+      <a href="index.html" class="logo"><h1>📱 Chintamani Enterprises</h1></a>
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="shop.html">Shop</a></li>
@@ -19,20 +20,50 @@
     </nav>
   </header>
 
-  <section class="contact">
-    <h2>Contact Us</h2>
-    <form>
-      <input type="text" placeholder="Your Name" required>
-      <input type="email" placeholder="Email Address" required>
-      <textarea placeholder="Your Message" required></textarea>
-      <button type="submit">Send Message</button>
-    </form>
-  </section>
+  <main>
+    <section class="contact-section">
+      <div class="contact-container">
+        <div class="contact-form">
+          <h2>Contact Us</h2>
+          <form>
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" rows="6" required></textarea>
+            </div>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+
+        <div class="contact-info">
+          <h3>Get in Touch</h3>
+          <p>
+            <strong>Address:</strong><br>
+            411, 4th floor Audumber Building,<br>Love lane, Byculla, Mumbai
+          </p>
+          <p>
+            <strong>Phone:</strong><br>
+            +91 9892098208
+          </p>
+          <p>
+            <strong>Email:</strong><br>
+            support@chintamanienterprises.com
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>📍 Address: 123 Main Street, Mumbai</p>
-    <p>📞 Phone: +91 98765 43210</p>
-    <p>✉ Email: support@telephoneshop.com</p>
+    <p>©️ 2025 Chintamani Enterprises | All Rights Reserved</p>
   </footer>
+
 </body>
 </html>
