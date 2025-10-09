@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart & Payment | Chintamani Enterprises</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo"><h1>📱 Chintamani Enterprises</h1></a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="cart.html" class="active">Cart</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="cart-section">
+    <h2>Your Cart</h2>
+    <ul id="cart-items"></ul>
+    <p><strong>Total: ₹<span id="total-amount">0</span></strong></p>
+
+    <h3>Select Payment Method</h3>
+    <select id="payment-method">
+      <option value="credit">Credit / Debit Card</option>
+      <option value="upi">UPI</option>
+      <option value="cod">Cash on Delivery</option>
+    </select>
+
+    <button id="checkout-btn">Checkout & Continue</button>
+  </section>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartItemsUL = document.getElementById('cart-items');
+    const totalSpan = document.getElementById('total-amount');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const paymentSelect = document.getElementById('payment-method');
+
+    function updateCartDisplay() {
+      cartItemsUL.innerHTML = '';
+      let total = 0;
+      cart.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.name} × ${item.quantity} = ₹${item.price * item.quantity}`;
+        cartItemsUL.appendChild(li);
+        total += item.price * item.quantity;
+      });
+      totalSpan.textContent = total;
+    }
+
+    checkoutBtn.addEventListener('click', () => {
+      const paymentMethod = paymentSelect.value;
+      localStorage.setItem('paymentMethod', paymentMethod);
+      // After payment choice, go to contact page / order confirmation
+      window.location.href = 'contact.html';
+    });
+
+    updateCartDisplay();
+  </script>
+</body>
+</html>
