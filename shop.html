@@ -2,14 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chintamani Enterprises | Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Page</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Popup styling */
+    #popup {
+      display: none;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+  </style>
 </head>
 <body>
   <header>
     <nav class="navbar">
-      <h1 class="logo">📱 Chintamani Enterprises</h1>
+      <h1 class="logo">📱 Telephone Shop</h1>
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="shop.html" class="active">Shop</a></li>
@@ -20,31 +35,53 @@
   </header>
 
   <section class="products">
-    <h2>Our Products</h2>
+    <h2>Featured Products</h2>
     <div class="product-grid">
       <div class="product-card">
         <img src="https://m.media-amazon.com/images/I/71chuQByj0L._UF894,1000_QL80_.jpg" alt="Smartphone">
         <h3>Smartphone Pro</h3>
         <p>₹22,999</p>
-        <button>Add to Cart</button>
+        <button class="add-to-cart">Add to Cart</button>
       </div>
       <div class="product-card">
         <img src="https://m.media-amazon.com/images/I/61JD8ln2UfL._UF894,1000_QL80_.jpg" alt="Landline">
         <h3>Digital Landline</h3>
         <p>₹2,199</p>
-        <button>Add to Cart</button>
+        <button class="add-to-cart">Add to Cart</button>
       </div>
       <div class="product-card">
         <img src="https://5.imimg.com/data5/SELLER/Default/2025/7/524792836/MO/MV/FK/8104235/fingers-true-wireless-earbuds-1000x1000.png" alt="Accessory">
         <h3>Bluetooth Earbuds</h3>
         <p>₹1,999</p>
-        <button>Add to Cart</button>
+        <button class="add-to-cart">Add to Cart</button>
       </div>
     </div>
   </section>
 
+  <!-- Popup -->
+  <div id="popup">Product has been added to cart!</div>
+
   <footer>
     <p>©️ 2025 Chintamani Enterprises</p>
   </footer>
+
+  <script>
+    function showPopup(message) {
+      const popup = document.getElementById('popup');
+      popup.textContent = message;
+      popup.style.display = 'block';
+      setTimeout(() => {
+        popup.style.display = 'none';
+      }, 2000);
+    }
+
+    const buttons = document.querySelectorAll('.add-to-cart');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        showPopup('Product has been added to cart!');
+        // Here you can also add logic to update cart data (e.g. localStorage, server call)
+      });
+    });
+  </script>
 </body>
 </html>
