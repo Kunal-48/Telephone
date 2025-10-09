@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us | Chintamani Enterprises</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Popup / thank you message styling */
+    #thankyou {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #4CAF50;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+  </style>
 </head>
 <body>
 
@@ -25,7 +41,7 @@
       <div class="contact-container">
         <div class="contact-form">
           <h2>Contact Us</h2>
-          <form>
+          <form id="contactForm">
             <div class="form-group">
               <label for="name">Your Name</label>
               <input type="text" id="name" name="name" required>
@@ -61,9 +77,29 @@
     </section>
   </main>
 
+  <!-- This is the popup / thank you message div -->
+  <div id="thankyou">Thanks for shopping! We will deliver to you soon.</div>
+
   <footer>
     <p>©️ 2025 Chintamani Enterprises | All Rights Reserved</p>
   </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+      event.preventDefault();  // prevent default form submit (page reload)
+
+      // Show the thank you message
+      const thankyou = document.getElementById('thankyou');
+      thankyou.style.display = 'block';
+
+      // Optionally hide it after some time:
+      setTimeout(() => {
+        thankyou.style.display = 'none';
+        // Optionally you can then submit the form or redirect:
+        // event.target.submit();  // uncomment to actually submit
+      }, 3000);
+    });
+  </script>
 
 </body>
 </html>
