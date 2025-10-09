@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cart & Payment | Chintamani Enterprises</title>
+  <title>Order Confirmation | Chintamani Enterprises</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,56 +12,52 @@
       <a href="index.html" class="logo"><h1>📱 Chintamani Enterprises</h1></a>
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="shop.html">Shop</a></li>
-        <li><a href="cart.html" class="active">Cart</a></li>
-        <li><a href="contact.html">Contact</a></li>
         <li><a href="about.html">about</a></li>
+        <li><a href="shop.html">Shop</a></li>
+         <li><a href="cart.html">cart</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <section class="cart-section">
-    <h2>Your Cart</h2>
-    <ul id="cart-items"></ul>
-    <p><strong>Total: ₹<span id="total-amount">0</span></strong></p>
+  <section class="confirmation">
+    <h2>Thank You for Your Order!</h2>
+    <p>We will deliver your items soon.</p>
 
-    <h3>Select Payment Method</h3>
-    <select id="payment-method">
-      <option value="credit">Credit / Debit Card</option>
-      <option value="upi">UPI</option>
-      <option value="cod">Cash on Delivery</option>
-    </select>
+    <h3>Order Summary:</h3>
+    <ul id="summary-items"></ul>
+    <p><strong>Total Paid: ₹<span id="summary-total">0</span></strong></p>
+    <p><strong>Payment Method:</strong> <span id="summary-payment"></span></p>
 
-    <button id="checkout-btn">Checkout & Continue</button>
+    <h3>Contact Details</h3>
+    <p>Email: support@chintamanienterprises.com</p>
+    <p>Phone: +91 9892098208</p>
+    <p>Address: 411, 4th floor, Audumber Building, Love lane, Byculla, Mumbai</p>
   </section>
 
   <script>
-    let cart = JSON.parse(localStorage.getItem('cart')) || [];
-    const cartItemsUL = document.getElementById('cart-items');
-    const totalSpan = document.getElementById('total-amount');
-    const checkoutBtn = document.getElementById('checkout-btn');
-    const paymentSelect = document.getElementById('payment-method');
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const paymentMethod = localStorage.getItem('paymentMethod') || 'N/A';
 
-    function updateCartDisplay() {
-      cartItemsUL.innerHTML = '';
-      let total = 0;
-      cart.forEach(item => {
-        const li = document.createElement('li');
-        li.textContent = `${item.name} × ${item.quantity} = ₹${item.price * item.quantity}`;
-        cartItemsUL.appendChild(li);
-        total += item.price * item.quantity;
-      });
-      totalSpan.textContent = total;
-    }
+    const summaryUL = document.getElementById('summary-items');
+    const summaryTotalSpan = document.getElementById('summary-total');
+    const summaryPaymentSpan = document.getElementById('summary-payment');
 
-    checkoutBtn.addEventListener('click', () => {
-      const paymentMethod = paymentSelect.value;
-      localStorage.setItem('paymentMethod', paymentMethod);
-      // After payment choice, go to contact page / order confirmation
-      window.location.href = 'contact.html';
+    let total = 0;
+    cart.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = `${item.name} × ${item.quantity} = ₹${item.price * item.quantity}`;
+      summaryUL.appendChild(li);
+      total += item.price * item.quantity;
     });
+    summaryTotalSpan.textContent = total;
+    summaryPaymentSpan.textContent = paymentMethod;
 
-    updateCartDisplay();
+    // Optionally clear cart & paymentMethod from storage now that order is done:
+    localStorage.removeItem('cart');
+    localStorage.removeItem('paymentMethod');
   </script>
 </body>
 </html>
+
+
