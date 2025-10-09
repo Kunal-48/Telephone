@@ -1,55 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Product Page</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    /* Popup styling */
-    #popup {
-      display: none;
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background: #4CAF50;
-      color: white;
-      padding: 15px 20px;
-      border-radius: 5px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-      z-index: 1000;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop | Chintamani Enterprises</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
     <nav class="navbar">
-      <h1 class="logo">📱 Telephone Shop</h1>
+      <a href="index.html" class="logo"><h1>📱 Chintamani Enterprises</h1></a>
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="shop.html" class="active">Shop</a></li>
         <li><a href="about.html">About</a></li>
+           <li><a href="cart.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <section class="products">
-    <h2>Featured Products</h2>
+    <h2>Products</h2>
     <div class="product-grid">
-      <div class="product-card">
+      <div class="product-card" data-id="1" data-name="Smartphone Pro" data-price="22999">
         <img src="https://m.media-amazon.com/images/I/71chuQByj0L._UF894,1000_QL80_.jpg" alt="Smartphone">
         <h3>Smartphone Pro</h3>
         <p>₹22,999</p>
         <button class="add-to-cart">Add to Cart</button>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-id="2" data-name="Digital Landline" data-price="2199">
         <img src="https://m.media-amazon.com/images/I/61JD8ln2UfL._UF894,1000_QL80_.jpg" alt="Landline">
         <h3>Digital Landline</h3>
         <p>₹2,199</p>
         <button class="add-to-cart">Add to Cart</button>
       </div>
-      <div class="product-card">
+      <div class="product-card" data-id="3" data-name="Bluetooth Earbuds" data-price="1999">
         <img src="https://5.imimg.com/data5/SELLER/Default/2025/7/524792836/MO/MV/FK/8104235/fingers-true-wireless-earbuds-1000x1000.png" alt="Accessory">
         <h3>Bluetooth Earbuds</h3>
         <p>₹1,999</p>
@@ -58,40 +44,37 @@
     </div>
   </section>
 
-  <!-- Popup -->
-  <div id="popup">Product has been added to cart!</div>
-
-  <footer>
-    <p>©️ 2025 Chintamani Enterprises</p>
-  </footer>
-
   <script>
-    function showPopup(message) {
-      const popup = document.getElementById('popup');
-      popup.textContent = message;
-      popup.style.display = 'block';
-      setTimeout(() => {
-        popup.style.display = 'none';
-      }, 2000);
+    // Load or initialize cart
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
     }
 
-    const buttons = document.querySelectorAll('.add-to-cart');
-    buttons.forEach(btn => {
+    function addToCart(product) {
+      // If already in cart, increase quantity
+      const existing = cart.find(item => item.id === product.id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      saveCart();
+      alert(product.name + " added to cart");
+    }
+
+    document.querySelectorAll('.product-card .add-to-cart').forEach(btn => {
       btn.addEventListener('click', () => {
-        showPopup('Product has been added to cart!');
-        // Here you can also add logic to update cart data (e.g. localStorage, server call)
+        const card = btn.closest('.product-card');
+        const product = {
+          id: card.dataset.id,
+          name: card.dataset.name,
+          price: parseInt(card.dataset.price, 10)
+        };
+        addToCart(product);
       });
     });
   </script>
 </body>
-  btn.addEventListener('click', () => {
-  showPopup('Product has been added to cart!');
-  console.log('Product added to cart:', btn.parentElement.querySelector('h3').textContent);
-});
-
-</html<div id="cart-items">
-  <h3>Cart</h3>
-  <ul></ul>
-</div>
->
-
+</html>
