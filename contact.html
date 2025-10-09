@@ -1,105 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us | Chintamani Enterprises</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    /* Popup / thank you message styling */
-    #thankyou {
-      display: none;
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #4CAF50;
-      color: white;
-      padding: 15px 20px;
-      border-radius: 5px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-      z-index: 1000;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmation | Chintamani Enterprises</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
   <header>
     <nav class="navbar">
       <a href="index.html" class="logo"><h1>📱 Chintamani Enterprises</h1></a>
       <ul>
         <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Home</a></li>
         <li><a href="shop.html">Shop</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a href="contact.html" class="active">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <section class="contact-section">
-      <div class="contact-container">
-        <div class="contact-form">
-          <h2>Contact Us</h2>
-          <form id="contactForm">
-            <div class="form-group">
-              <label for="name">Your Name</label>
-              <input type="text" id="name" name="name" required>
-            </div>
-            <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" required>
-            </div>
-            <div class="form-group">
-              <label for="message">Your Message</label>
-              <textarea id="message" name="message" rows="6" required></textarea>
-            </div>
-            <button type="submit" class="btn">Send Message</button>
-          </form>
-        </div>
+  <section class="confirmation">
+    <h2>Thank You for Your Order!</h2>
+    <p>We will deliver your items soon.</p>
 
-        <div class="contact-info">
-          <h3>Get in Touch</h3>
-          <p>
-            <strong>Address:</strong><br>
-            411, 4th floor Audumber Building,<br>Love lane, Byculla, Mumbai
-          </p>
-          <p>
-            <strong>Phone:</strong><br>
-            +91 9892098208
-          </p>
-          <p>
-            <strong>Email:</strong><br>
-            support@chintamanienterprises.com
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
+    <h3>Order Summary:</h3>
+    <ul id="summary-items"></ul>
+    <p><strong>Total Paid: ₹<span id="summary-total">0</span></strong></p>
+    <p><strong>Payment Method:</strong> <span id="summary-payment"></span></p>
 
-  <!-- This is the popup / thank you message div -->
-  <div id="thankyou">Thanks for shopping! We will deliver to you soon.</div>
-
-  <footer>
-    <p>©️ 2025 Chintamani Enterprises | All Rights Reserved</p>
-  </footer>
+    <h3>Contact Details</h3>
+    <p>Email: support@chintamanienterprises.com</p>
+    <p>Phone: +91 9892098208</p>
+    <p>Address: 411, 4th floor, Audumber Building, Love lane, Byculla, Mumbai</p>
+  </section>
 
   <script>
-    document.getElementById('contactForm').addEventListener('submit', function(event) {
-      event.preventDefault();  // prevent default form submit (page reload)
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const paymentMethod = localStorage.getItem('paymentMethod') || 'N/A';
 
-      // Show the thank you message
-      const thankyou = document.getElementById('thankyou');
-      thankyou.style.display = 'block';
+    const summaryUL = document.getElementById('summary-items');
+    const summaryTotalSpan = document.getElementById('summary-total');
+    const summaryPaymentSpan = document.getElementById('summary-payment');
 
-      // Optionally hide it after some time:
-      setTimeout(() => {
-        thankyou.style.display = 'none';
-        // Optionally you can then submit the form or redirect:
-        // event.target.submit();  // uncomment to actually submit
-      }, 3000);
+    let total = 0;
+    cart.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = `${item.name} × ${item.quantity} = ₹${item.price * item.quantity}`;
+      summaryUL.appendChild(li);
+      total += item.price * item.quantity;
     });
-  </script>
+    summaryTotalSpan.textContent = total;
+    summaryPaymentSpan.textContent = paymentMethod;
 
+    // Optionally clear cart & paymentMethod from storage now that order is done:
+    localStorage.removeItem('cart');
+    localStorage.removeItem('paymentMethod');
+  </script>
 </body>
 </html>
+
