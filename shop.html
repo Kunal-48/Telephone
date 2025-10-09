@@ -4,63 +4,102 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shop | Chintamani Enterprises</title>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .product-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .product-card img {
+      width: 100px;
+      height: auto;
+    }
+    .product-card h3, .product-card p {
+      margin: 0;
+    }
+    .product-card:hover {
+      background: #f9f9f9;
+    }
+    .add-to-cart-btn {
+      margin-left: auto;
+      padding: 8px 16px;
+      background: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo"><h1>📱 Chintamani Enterprises</h1></a>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-           <li><a href="cart.html">cart</a></li>
-        <li><a href="contact.html">Contact</a></li>
-         <li><a href="shop.html" class="active">Shop</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <section class="products">
-    <h2>Products</h2>
-    <div class="product-grid">
-      <div class="product-card" data-id="1" data-name="Smartphone Pro" data-price="22999">
-        <img src="https://m.media-amazon.com/images/I/71chuQByj0L._UF894,1000_QL80_.jpg" alt="Smartphone">
+  <h1>Shop Products</h1>
+  <div class="product-list">
+    <div class="product-card" data-id="1" data-name="Smartphone Pro" data-price="22999">
+      <img src="https://m.media-amazon.com/images/I/71chuQByj0L._UF894,1000_QL80_.jpg" alt="Smartphone Pro">
+      <div>
         <h3>Smartphone Pro</h3>
         <p>₹22,999</p>
-        <button class="add-to-cart">Add to Cart</button>
       </div>
-      <div class="product-card" data-id="2" data-name="Digital Landline" data-price="2199">
-        <img src="https://m.media-amazon.com/images/I/61JD8ln2UfL._UF894,1000_QL80_.jpg" alt="Landline">
+      <button class="add-to-cart-btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-id="2" data-name="Digital Landline" data-price="2199">
+      <img src="https://m.media-amazon.com/images/I/61JD8ln2UfL._UF894,1000_QL80_.jpg" alt="Digital Landline">
+      <div>
         <h3>Digital Landline</h3>
         <p>₹2,199</p>
-        <button class="add-to-cart">Add to Cart</button>
       </div>
-      <div class="product-card" data-id="3" data-name="Bluetooth Earbuds" data-price="1999">
-        <img src="https://5.imimg.com/data5/SELLER/Default/2025/7/524792836/MO/MV/FK/8104235/fingers-true-wireless-earbuds-1000x1000.png" alt="Accessory">
+      <button class="add-to-cart-btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-id="3" data-name="Bluetooth Earbuds" data-price="1999">
+      <img src="https://5.imimg.com/data5/SELLER/Default/2025/7/524792836/MO/MV/FK/8104235/fingers-true-wireless-earbuds-1000x1000.png" alt="Bluetooth Earbuds">
+      <div>
         <h3>Bluetooth Earbuds</h3>
         <p>₹1,999</p>
-        <button class="add-to-cart">Add to Cart</button>
-         <div class="product-card">
-          <img src="https://www.gizmochina.com/wp-content/uploads/2019/02/General-Mobile-GM-8-Go-500x500.jpg?x70461" alt="Smartphone">
-          <h3>Smartphone X1</h3>
-          <p class="price">₹15,999</p>
-          <button class="btn add-to-cart-btn">Add to Cart</button>
-        </div>
-        <div class="product-card">
-          <img src="https://www.jiomart.com/images/product/original/rv7iglisst/beetel-m59-black-corded-landline-phone-product-images-orv7iglisst-p591539911-0-202205231545.jpg?im=Resize=(420,420)" alt="Landline">
-          <h3>Classic Landline</h3>
-          <p class="price">₹1,299</p>
-          <button class="btn add-to-cart-btn">Add to Cart</button>
-        </div>
-        <div class="product-card">
-          <img src="https://5.imimg.com/data5/QV/PZ/PG/SELLER-67194936/outdoor-cctv-camera-1000x1000.jpg" alt="CCTV">
-          <h3>HD CCTV Camera</h3>
-          <p class="price">₹4,999</p>
-          <button class="btn add-to-cart-btn">Add to Cart</button>
-        </div>
       </div>
+      <button class="add-to-cart-btn">Add to Cart</button>
     </div>
-  </section>
+
+    <div class="product-card" data-id="4" data-name="Smartphone X1" data-price="15999">
+      <img src="https://www.gizmochina.com/wp-content/uploads/2019/02/General-Mobile-GM-8-Go-500x500.jpg?x70461" alt="Smartphone X1">
+      <div>
+        <h3>Smartphone X1</h3>
+        <p>₹15,999</p>
+      </div>
+      <button class="add-to-cart-btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-id="5" data-name="Classic Landline" data-price="1299">
+      <img src="https://www.jiomart.com/images/product/original/rv7iglisst/beetel-m59-black-corded-landline-phone-product-images-orv7iglisst-p591539911-0-202205231545.jpg?im=Resize=(420,420)" alt="Classic Landline">
+      <div>
+        <h3>Classic Landline</h3>
+        <p>₹1,299</p>
+      </div>
+      <button class="add-to-cart-btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card" data-id="6" data-name="HD CCTV Camera" data-price="4999">
+      <img src="https://5.imimg.com/data5/QV/PZ/PG/SELLER-67194936/outdoor-cctv-camera-1000x1000.jpg" alt="HD CCTV Camera">
+      <div>
+        <h3>HD CCTV Camera</h3>
+        <p>₹4,999</p>
+      </div>
+      <button class="add-to-cart-btn">Add to Cart</button>
+    </div>
+  </div>
 
   <script>
     // Load or initialize cart
@@ -71,7 +110,6 @@
     }
 
     function addToCart(product) {
-      // If already in cart, increase quantity
       const existing = cart.find(item => item.id === product.id);
       if (existing) {
         existing.quantity += 1;
@@ -79,11 +117,28 @@
         cart.push({ ...product, quantity: 1 });
       }
       saveCart();
-      alert(product.name + " added to cart");
+      alert(`${product.name} added to cart`);
     }
 
-    document.querySelectorAll('.product-card .add-to-cart').forEach(btn => {
-      btn.addEventListener('click', () => {
+    // Add click on card or button
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('click', (event) => {
+        // If click is on the button or anywhere on the card
+        const btn = event.target.closest('.add-to-cart-btn');
+        // get product info
+        const product = {
+          id: card.dataset.id,
+          name: card.dataset.name,
+          price: parseInt(card.dataset.price, 10)
+        };
+        addToCart(product);
+        event.stopPropagation();
+      });
+    });
+
+    // Also handle click on the Add to Cart button itself
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', (event) => {
         const card = btn.closest('.product-card');
         const product = {
           id: card.dataset.id,
@@ -91,6 +146,7 @@
           price: parseInt(card.dataset.price, 10)
         };
         addToCart(product);
+        event.stopPropagation();
       });
     });
   </script>
